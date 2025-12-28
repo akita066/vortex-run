@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Vortex Run Admin</title>
+  <link rel="stylesheet" href="/style.css"/>
+  <style>
+    body{padding:26px}
+    .wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+    .grid{display:grid;grid-template-columns: 1fr 1fr; gap:16px}
+    .field{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0}
+    .field label{color:var(--muted);font-weight:900;font-size:12px}
+    .field input{width:140px}
+    .smallnote{color:var(--muted);font-size:12px}
+    .pending{border:1px solid rgba(177,92,255,0.6); border-radius:12px; padding:10px 12px; background:rgba(0,0,0,0.18)}
+    table{width:100%;border-collapse:collapse}
+    th,td{border-bottom:1px solid rgba(255,255,255,0.10);padding:10px 8px;text-align:left;font-size:12px}
+    th{color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-title">Admin Panel</div>
+        <div class="panel-sub">Apply = Immediate + Pending (next round)</div>
+      </div>
+      <div class="row">
+        <button id="btn-refresh" class="btn mini">Refresh</button>
+        <button id="btn-apply" class="btn mini primary">Apply</button>
+        <div class="sep"></div>
+        <div id="status" class="smallnote"></div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Immediate (live)</div>
+          <div class="panel-sub">Sim parametreleri anında etkiler</div>
+        </div>
+        <div id="immediate"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Next Round (pending)</div>
+          <div class="panel-sub">Maç bitince / next countdown</div>
+        </div>
+        <div class="pending">
+          <div id="pendingText" class="smallnote"></div>
+        </div>
+        <div id="structural"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-title">Rooms</div>
+        <div class="panel-sub">Durum + config</div>
+      </div>
+      <div id="rooms"></div>
+    </div>
+  </div>
+
+  <script src="/admin.js"></script>
+</body>
+</html>
